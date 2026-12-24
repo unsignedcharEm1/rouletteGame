@@ -1,10 +1,12 @@
 #include "game.h"
+#include "trigger.h"
 #include<stdio.h>
 #include<assert.h>
 #include<stdlib.h>
 struct Game {
 	int numPlayers;
 	int alive;
+	int round;
 	int *dead; // This will be an array 
 	
 };
@@ -21,6 +23,7 @@ static void game_init(Game* self, int players) {
 		(self->dead)[i] = i+1;
 	}
 	// We'll set 0 as dead later if a player dies
+	self->round = 0;
 }
 
 Game* game_create(int players) {
@@ -34,12 +37,6 @@ Game* game_create(int players) {
 	return ptr;
 }
 
-// Main logic works here???????
-void game_loop(Game* instance) {
-	return;
-	// WIP
-}
-
 void game_destroy(Game* instance) {
 	// I think a better idea would be to use an array to keep track of the memory addresses we have allocated?
 	// Or a stack?
@@ -47,4 +44,20 @@ void game_destroy(Game* instance) {
 	free(instance);
 
 	puts("Adios, offending pointer");
+}
+
+// Main logic works here???????
+void game_loop(Game* instance) {
+
+	// Lets keep going until everyone is dead
+	while (instance->alive > 1) {
+		++instance->round;
+		printf("Round %d, Alive %d\n", instance->round, instance->alive);
+
+		// Trigger here
+	}
+
+	printf("Player %d wins!\n", (instance->dead)[0]);
+	return;
+	// WIP
 }
