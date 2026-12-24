@@ -1,0 +1,50 @@
+#include "game.h"
+#include<stdio.h>
+#include<assert.h>
+#include<stdlib.h>
+struct Game {
+	int numPlayers;
+	int alive;
+	int *dead; // This will be an array 
+	
+};
+// This acts like a private member function; i'm not sure if we need this?
+static void game_init(Game* self, int players) {
+	self->numPlayers = players;
+	self->alive = players;
+
+	// i wanna use malloc(sizeof(*ptr)) syntax
+	self->dead = malloc(sizeof(int) * players); // I need to ponder about this a bit
+
+	// then we just assign numbers
+	for (size_t i = 0; i < players; ++i) {
+		(self->dead)[i] = i+1;
+	}
+	// We'll set 0 as dead later if a player dies
+}
+
+Game* game_create(int players) {
+	Game* ptr = malloc(sizeof(*ptr));
+	assert( (ptr != NULL) && "Failed to allocate memory" );
+
+	game_init(ptr, players);
+
+	printf("Created game instance successfully with %d players, alive %d\n", players, ptr->alive);
+
+	return ptr;
+}
+
+// Main logic works here???????
+void game_loop(Game* instance) {
+	return;
+	// WIP
+}
+
+void game_destroy(Game* instance) {
+	// I think a better idea would be to use an array to keep track of the memory addresses we have allocated?
+	// Or a stack?
+	free(instance->dead);
+	free(instance);
+
+	puts("Adios, offending pointer");
+}
