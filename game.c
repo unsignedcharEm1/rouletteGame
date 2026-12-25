@@ -1,4 +1,5 @@
 #include "game.h"
+#include "utils.h"
 #include "trigger.h"
 #include<stdio.h>
 #include<assert.h>
@@ -48,13 +49,30 @@ void game_destroy(Game* instance) {
 
 // Main logic works here???????
 void game_loop(Game* instance) {
-
+	// We are gonna initialize the gun
+	Init_gun();
+	consumeChars();
 	// Lets keep going until everyone is dead
 	while (instance->alive > 1) {
 		++instance->round;
 		printf("Round %d, Alive %d\n", instance->round, instance->alive);
-
-		// Trigger here
+		
+		// Pick random player and give them choices
+		int j;
+		for (int i = instance->alive-1; i > 0; --i) {
+			j = rand()%(i+1);
+			printf("Player %d, your turn.\n", instance->dead[j]);
+			// Trigger here
+			if (trigger()) {
+				printf("Player %d has been eliminated!\n", instance->dead[j]);
+				instance->dead[j] = 0;
+				--instance->alive;
+			}
+			// Move ptr
+			int t = instance->dead[j];
+			instance->dead[j] = instance->dead[i];
+			instance->dead[i] = t;
+		}
 	}
 
 	printf("Player %d wins!\n", (instance->dead)[0]);
